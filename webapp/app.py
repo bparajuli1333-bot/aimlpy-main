@@ -23,3 +23,16 @@ if st.button("Get Recommendation"):
             st.write(f"Error: {data["error_code"]} - {data["message"]}")
     else:
         st.write("Please enter a user_id.")
+
+
+st.title("AI/ML Demo")
+
+text = st.text_area("Text to analyze")
+if st.button("Predict"):
+    resp = requests.post("http://127.0.0.1:8000/predict", json={"text": text}, timeout=15)
+    if resp.ok:
+        data = resp.json()
+        st.write("Label:", data["label"])
+        st.write("Confidence:", data["score"])
+    else:
+        st.write("Error:", resp.text)
